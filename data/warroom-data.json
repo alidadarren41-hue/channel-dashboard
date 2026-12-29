@@ -79,6 +79,86 @@
      "v": -1
     }
    }
+  },
+  {
+   "week": "2026-12-30",
+   "date": "2026-12-30",
+   "kpi": {
+    "chan_q_rev": {
+     "label": "季度渠道營收(RMB)",
+     "v": 143514.0,
+     "sub": "底表143,514+補登0"
+    },
+    "chan_q_quota": {
+     "label": "Q3目標達成率(%)",
+     "v": 16.98,
+     "sub": "目標845,339·60%門檻507,203"
+    },
+    "tw_renew": {
+     "label": "台灣大區續約率(%)",
+     "v": null,
+     "sub": "未取得(需源②)"
+    },
+    "gs_chan_renew": {
+     "label": "GS渠道商續約率(%)",
+     "v": null,
+     "sub": "未取得(需源②)"
+    },
+    "chan_okki_renew": {
+     "label": "渠道OKKI續約率(%)",
+     "v": null,
+     "sub": "未取得(需源⑦)"
+    },
+    "t3": {
+     "label": "渠道T3將到期(家)",
+     "v": null,
+     "sub": "未取得(需源⑦)"
+    },
+    "t6": {
+     "label": "渠道T6(家)",
+     "v": null,
+     "sub": ""
+    },
+    "expired": {
+     "label": "已到期未續(家)",
+     "v": null,
+     "sub": ""
+    },
+    "crm_c": {
+     "label": "渠道CRM客戶(家)",
+     "v": null,
+     "sub": ""
+    },
+    "air_c": {
+     "label": "渠道AiReach客戶(家)",
+     "v": null,
+     "sub": ""
+    },
+    "both_c": {
+     "label": "雙綁客戶(家)",
+     "v": null,
+     "sub": ""
+    },
+    "inactive": {
+     "label": "未激活(家)",
+     "v": null,
+     "sub": ""
+    }
+   },
+   "rows": {
+    "quota_gap": {
+     "label": "距60%門檻Gap(RMB)",
+     "v": -363689.4
+    },
+    "okki_new": {
+     "label": "OKKI新簽(家)",
+     "v": 3.0
+    },
+    "member_new": {
+     "label": "member新簽(家)",
+     "v": -1.0
+    }
+   }
   }
  ],
  "secret_encrypted": {
