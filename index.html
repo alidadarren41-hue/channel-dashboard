@@ -85,8 +85,8 @@ footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-si
 <nav>
   <button class="on" data-s="s0">KPI 戰況</button>
   <button data-s="s1">趨勢</button>
-  <button data-s="s2">續約作戰清單 <span style="font-size:10px;color:var(--gold)">🔒</span></button>
-  <button data-s="s3">營收明細 <span style="font-size:10px;color:var(--gold)">🔒</span></button>
+  <button data-s="s2">續約作戰清單</button>
+  <button data-s="s3">營收明細</button>
   <button data-s="s4">管理動作</button>
 </nav>
 
@@ -109,14 +109,6 @@ footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-si
 
 <!-- S2 續約作戰（加密） -->
 <section id="s2">
-  <div class="lockbar" id="lock2">
-    <div class="t">🔒 渠道業務請輸入密碼解鎖續約作戰清單（未激活不可領取佣金）</div>
-    <div style="display:flex;gap:8px;align-items:center">
-      <input type="password" id="pw2" placeholder="密碼">
-      <button onclick="unlock('2')">解鎖</button>
-      <span class="err" id="err2"></span>
-    </div>
-  </div>
   <div id="content2">
     <div class="card locked">
       <h2>渠道商將到期 T3（1–90 天）</h2>
@@ -127,14 +119,6 @@ footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-si
 
 <!-- S3 營收（加密） -->
 <section id="s3">
-  <div class="lockbar" id="lock3">
-    <div class="t">🔒 營收明細為敏感資訊，請輸入密碼解鎖</div>
-    <div style="display:flex;gap:8px;align-items:center">
-      <input type="password" id="pw3" placeholder="密碼">
-      <button onclick="unlock('3')">解鎖</button>
-      <span class="err" id="err3"></span>
-    </div>
-  </div>
   <div id="content3">
     <div class="card locked">
       <h2>渠道商營收明細</h2>
@@ -299,7 +283,33 @@ document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()
   document.getElementById(b.dataset.s).classList.add('on');
   window.scrollTo({top:0});
 }));
-init();
+
+(async function(){await init();renderPlain();})();
+function renderPlain(){
+  const cur=DATA.snapshots[DATA.snapshots.length-1];
+  const S=cur.secret_plain; if(!S)return;
+  document.getElementById('content2').innerHTML=`
+  <div class="card"><h2>渠道商將到期 T3（1–90 天）<span class="tag">${S.t3_list.length} 家 · 24hr 內敲定續約拜訪</span></h2>
+  <table><tr><th>客戶</th><th>渠道</th><th>到期日</th><th style="text-align:right">剩餘天</th><th>意向</th></tr>
+  ${S.t3_list.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td class="num ${x[3]<30?'bad':''}">${x[3]}</td><td><span class="pill ${x[4]==='高'?'good':(x[4]==='中'?'warn':'bad')}">${x[4]}意向</span></td></tr>`).join('')}
+  </table></div>
+  <div class="card"><h2>已到期未續簽（${S.expired_list.length} 家）</h2>
+  <table><tr><th>客戶</th><th>渠道</th><th>到期日</th><th style="text-align:right">逾期天</th><th>意向</th></tr>
+  ${S.expired_list.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td class="num bad">${x[3]}</td><td><span class="pill ${x[4]==='高'?'good':(x[4]==='中'?'warn':'bad')}">${x[4]}意向</span></td></tr>`).join('')}
+  </table></div>
+  <div class="card"><h2>未激活（不可領取佣金）</h2>
+  <table><tr><th>客戶</th><th>渠道</th><th>產品</th><th>狀態</th></tr>
+  ${S.inactive_detail.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td><span class="pill bad">${x[3]}</span></td></tr>`).join('')}
+  </table></div>`;
+  document.getElementById('content3').innerHTML=`
+  <div class="card"><h2>渠道商營收明細<span class="tag">RMB / TWD local</span></h2>
+  <table><tr><th>渠道商</th><th style="text-align:right">GS Rev(RMB)</th><th style="text-align:right">OKKI Rev(RMB)</th><th style="text-align:right">TWD local</th></tr>
+  ${S.revenue.map(x=>`<tr><td>${x[0]}</td><td class="num ${x[1]<0?'bad':'good'}">${x[1].toLocaleString()}</td><td class="num">${x[2].toLocaleString()}</td><td class="num ${x[3]<0?'bad':''}">${x[3].toLocaleString()}</td></tr>`).join('')}
+  <tr class="sum"><td>合計</td><td class="num">${S.revenue.reduce((a,x)=>a+x[1],0).toLocaleString()}</td><td class="num">${S.revenue.reduce((a,x)=>a+x[2],0).toLocaleString()}</td><td class="num">${S.revenue.reduce((a,x)=>a+x[3],0).toLocaleString()}</td></tr>
+  </table>
+  <p class="src">含人工補登 5 筆（隆翼/笙揚/泓和/艮擇/旭績，157,250.88 RMB，匯率 4.7739，僅計入預計達成）。</p></div>`;
+}
+
 </script>
 </body>
 </html>
