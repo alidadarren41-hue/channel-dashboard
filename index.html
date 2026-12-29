@@ -67,6 +67,8 @@ td.bad{color:var(--red)}td.good{color:var(--green)}td.gold{color:var(--gold)}
 .alert{background:#2A1418;border:1px solid #5C2126;border-radius:12px;padding:14px 18px;margin-bottom:14px;font-size:13px}
 .alert b{color:#FF8589}
 .src{font-size:11px;color:var(--muted);margin-top:8px}
+.fbtn{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:5px 12px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700}
+.fbtn:hover{color:var(--ink)}
 footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
 @media (max-width:640px){.kpi .v{font-size:21px}}
 </style>
@@ -88,6 +90,7 @@ footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-si
   <button data-s="s1">趨勢</button>
   <button data-s="s2">續約作戰清單</button>
   <button data-s="s3">營收明細</button>
+  <button data-s="s5">商家監控</button>
   <button data-s="s4">管理動作</button>
 </nav>
 
@@ -124,6 +127,60 @@ footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-si
     <div class="card locked">
       <h2>渠道商營收明細</h2>
       <table><tr><th>渠道商</th><th style="text-align:right">GS(RMB)</th><th style="text-align:right">OKKI(RMB)</th><th style="text-align:right">TWD</th></tr><tr><td>████</td><td class="num">████</td><td class="num">████</td><td class="num">████</td></tr></table>
+    </div>
+  </div>
+</section>
+
+
+<!-- S5 商家監控 -->
+<section id="s5">
+  <div class="grid g4" style="margin-bottom:14px" id="mkpi"></div>
+  <div class="card">
+    <h2>商家健康分層 <span class="tag">1,136 家全量 · 搜尋/篩選</span></h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px" id="mfilters"></div>
+    <div style="max-height:520px;overflow:auto">
+    <table id="mTable"></table>
+    </div>
+    <p class="src">健康分＝活躍天數40%＋搜索曝光30%＋星級20%＋金品10%。A≥70 / B 50–69 / C 30–49 / D&lt;30。資料日 <b id="mDate"></b>（T-2 內）。顯示前 300 家，用篩選縮小。</p>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h2>金品升級候選 <span class="tag" id="gcTag"></span></h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:10px">非金品 · 活躍 15 天+ · 曝光 3 萬+ —— 有流量有操作，就差品牌背書。提案話術：金品商家平均曝光是非金品的 <b style="color:var(--gold)">2.4 倍</b>（37,507 vs 15,341）、活躍天數 1.5 倍（15.4 vs 10.1 天）。</p>
+      <div style="max-height:420px;overflow:auto">
+      <table id="gcTable"></table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>沉默老客戶（喚醒池）<span class="tag" id="soTag"></span></h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:10px">合作 5 年+ · 活躍 &lt;5 天 —— 流失前兆，老客喚醒成本最低的一批。觸發規則：48hr 內電訪找原因（換操作員？訂單移走？）。</p>
+      <div style="max-height:420px;overflow:auto">
+      <table id="soTable"></table>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>產業觀察切入點 <span class="tag">從客戶盤長出活動主題</span></h2>
+    <div class="grid g3">
+      <div>
+        <div class="kpi" style="margin-bottom:10px"><div class="lb">曝光近零（有店無流量）</div><div class="v" style="color:var(--orange)">118 家</div><div class="s">店鋪健檢／代運營服務切入池</div></div>
+        <div class="kpi"><div class="lb">高星沉睡（星3+·活躍&lt;3天）</div><div class="v" style="color:var(--orange)">52 家</div><div class="s">底子好但斷線，喚醒候選</div></div>
+        <div class="kpi"><div class="lb">區域沉睡率</div><div class="v" style="color:var(--orange)">25–28<small>%</small></div><div class="s">北 138 家／中南 166 家</div></div>
+      </div>
+      <div style="font-size:13px">
+        <p style="font-weight:700;margin-bottom:6px">會銷場景（產業專場）</p>
+        客戶盤累積後，按產業聚類辦專場：機械零配件場、紡織場、汽配場——8 家渠道商各有產業地盤，一商一主題。同名單產業客戶 50+ 家 = 一場會銷的天然名單。<br><br>
+        <p style="font-weight:700;margin-bottom:6px">介入觸發</p>
+        活躍連兩週下滑 → 48hr 電訪；到期前 60 天 → 提案包自動備好（含該商家流量/活躍數據）；高活躍高曝光未金品 → 觸發金品提案。
+      </div>
+      <div style="font-size:13px">
+        <p style="font-weight:700;margin-bottom:6px">待補資料（補齊即解鎖）</p>
+        ① 商家產業別 → 產業聚類觀察＋專場會銷名單<br>
+        ② 渠道歸屬欄 → 各渠道老闆看自己名下紅綠燈牆<br>
+        ③ P4P 餘額/消耗 → 廣告加碼觸發<br>
+        ④ 上期活躍對比 → 滑坡預警<br>
+        <span style="color:var(--muted)">（第①②項在釘釘盤點表加欄即可，我全自動接）</span>
+      </div>
     </div>
   </div>
 </section>
@@ -322,6 +379,62 @@ function renderPlain(){
   <p class="src">含人工補登 5 筆（隆翼/笙揚/泓和/艮擇/旭績，157,250.88 RMB，匯率 4.7739，僅計入預計達成）。</p></div>`;
 }
 
+// ===== 商家監控 =====
+let MD=null,MFILTER={tier:'',region:'',q:''};
+async function initMerchants(){
+  try{
+    const r=await fetch('data/merchant-data.json',{cache:'no-store'});
+    MD=await r.json();
+    renderMerchants();
+  }catch(e){console.warn('merchant load failed',e)}
+}
+function mrow(m){
+  const tierCls=m.tier==='A'?'good':(m.tier==='D'?'bad':'');
+  return `<tr><td>${m.name}</td><td>${m.region.includes('北')?'北':'中南'}</td><td>${m.manager}</td>
+  <td class="num ${tierCls}">${m.tier}</td><td class="num ${tierCls}">${m.score}</td>
+  <td class="num">${m.gold?'<span class="pill good">金品</span>':'—'}</td>
+  <td class="num">${m.years}年</td><td class="num">${m.star}★</td>
+  <td class="num ${m.active<5?'bad':(m.active>=15?'good':'')}">${m.active}</td>
+  <td class="num">${m.expo.toLocaleString()}</td></tr>`;
+}
+function renderMerchants(){
+  document.getElementById('mDate').textContent=MD.dataDate;
+  document.getElementById('mkpi').innerHTML=`
+  <div class="kpi"><div class="lb">商家總數</div><div class="v blue">${MD.total}</div><div class="s">金品 ${MD.gold}（13%）· 北 553／中南 583</div></div>
+  <div class="kpi gold"><div class="lb">金品 vs 非金品 曝光</div><div class="v">2.4<small> 倍</small></div><div class="s">37,507 vs 15,341 · 活躍 15.4 vs 10.1 天</div></div>
+  <div class="kpi warn"><div class="lb">金品升級候選</div><div class="v">${MD.gold_candidates.length}<small> 家</small></div><div class="s">活躍15天+·曝光3萬+（非金品）</div></div>
+  <div class="kpi warn"><div class="lb">沉默老客戶</div><div class="v">${MD.silent_old.length}<small> 家</small></div><div class="s">5年+·活躍&lt;5天（喚醒池）</div></div>`;
+  const fs=document.getElementById('mfilters');
+  fs.innerHTML=`<input id="mq" placeholder="搜公司/經理…" style="background:#0B1220;border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:8px;font-size:13px">
+  <button class="fbtn" data-t="">全部</button><button class="fbtn" data-t="A">A</button><button class="fbtn" data-t="B">B</button><button class="fbtn" data-t="C">C</button><button class="fbtn" data-t="D">D</button>
+  <button class="fbtn" data-r="">南北</button><button class="fbtn" data-r="北">北</button><button class="fbtn" data-r="中南">中南</button>`;
+  fs.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',()=>{
+    if(b.hasAttribute('data-t'))MFILTER.tier=b.dataset.t;
+    if(b.hasAttribute('data-r'))MFILTER.region=b.dataset.r;
+    filterM();
+  }));
+  const qi=document.getElementById('mq');
+  qi.addEventListener('input',()=>{MFILTER.q=qi.value;filterM()});
+  filterM();
+  document.getElementById('gcTag').textContent=MD.gold_candidates.length+' 家';
+  document.getElementById('gcTable').innerHTML=`<tr><th>公司</th><th>區</th><th>經理</th><th style="text-align:right">曝光</th><th style="text-align:right">活躍</th><th style="text-align:right">年資</th></tr>`+
+  MD.gold_candidates.map(m=>`<tr><td>${m.name}</td><td>${m.region.includes('北')?'北':'中南'}</td><td>${m.manager}</td><td class="num gold">${m.expo.toLocaleString()}</td><td class="num good">${m.active}</td><td class="num">${m.years}年</td></tr>`).join('');
+  document.getElementById('soTag').textContent=MD.silent_old.length+' 家';
+  document.getElementById('soTable').innerHTML=`<tr><th>公司</th><th>區</th><th>經理</th><th style="text-align:right">年資</th><th style="text-align:right">活躍</th><th style="text-align:right">曝光</th></tr>`+
+  MD.silent_old.map(m=>`<tr><td>${m.name}</td><td>${m.region.includes('北')?'北':'中南'}</td><td>${m.manager}</td><td class="num">${m.years}年</td><td class="num bad">${m.active}</td><td class="num">${m.expo.toLocaleString()}</td></tr>`).join('');
+}
+function filterM(){
+  let list=MD.merchants;
+  if(MFILTER.tier)list=list.filter(m=>m.tier===MFILTER.tier);
+  if(MFILTER.region==='北')list=list.filter(m=>m.region.includes('北'));
+  if(MFILTER.region==='中南')list=list.filter(m=>m.region.includes('中南'));
+  if(MFILTER.q)list=list.filter(m=>(m.name+m.manager).toLowerCase().includes(MFILTER.q.toLowerCase()));
+  list=[...list].sort((a,b)=>b.score-a.score);
+  const t=document.getElementById('mTable');
+  t.innerHTML=`<tr><th>公司</th><th>區</th><th>客戶經理</th><th>層</th><th style="text-align:right">健康分</th><th>金品</th><th style="text-align:right">年資</th><th style="text-align:right">星</th><th style="text-align:right">活躍天</th><th style="text-align:right">曝光</th></tr>`+
+  list.slice(0,300).map(mrow).join('')+(list.length>300?`<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:10px">顯示前 300 家（共 ${list.length} 家符合），請用搜尋/篩選縮小範圍</td></tr>`:'');
+}
+initMerchants();
 </script>
 </body>
 </html>
