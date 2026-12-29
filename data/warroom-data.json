@@ -1,0 +1,88 @@
+{
+ "snapshots": [
+  {
+   "week": "2026-12-29",
+   "date": "2026-12-29",
+   "kpi": {
+    "chan_q_rev": {
+     "label": "季度渠道營收(RMB)",
+     "v": 300764.88,
+     "sub": "含補登157,250.88"
+    },
+    "chan_q_quota": {
+     "label": "Q3目標達成率(%)",
+     "v": 35.58,
+     "sub": "目標845,339·60%門檻507,203.40"
+    },
+    "tw_renew": {
+     "label": "台灣大區續約率(%)",
+     "v": 66.78,
+     "sub": "目標69.3·差2.52pp"
+    },
+    "gs_chan_renew": {
+     "label": "GS渠道商續約率(%)",
+     "v": 41.67,
+     "sub": "10/24"
+    },
+    "chan_okki_renew": {
+     "label": "渠道OKKI續約率(%)",
+     "v": 15.9,
+     "sub": "44到期僅7續"
+    },
+    "t3": {
+     "label": "渠道T3將到期(家)",
+     "v": 15,
+     "sub": "商積10·登泰5"
+    },
+    "t6": {
+     "label": "渠道T6(家)",
+     "v": 0,
+     "sub": ""
+    },
+    "expired": {
+     "label": "已到期未續(家)",
+     "v": 13,
+     "sub": ""
+    },
+    "crm_c": {
+     "label": "渠道CRM客戶(家)",
+     "v": 50,
+     "sub": ""
+    },
+    "air_c": {
+     "label": "渠道AiReach客戶(家)",
+     "v": 23,
+     "sub": ""
+    },
+    "both_c": {
+     "label": "雙綁客戶(家)",
+     "v": 20,
+     "sub": "雙綁率37.7%"
+    },
+    "inactive": {
+     "label": "未激活(家)",
+     "v": 3,
+     "sub": "光林/友誠/沅晟"
+    }
+   },
+   "rows": {
+    "quota_gap": {
+     "label": "距60%門檻Gap(RMB)",
+     "v": -206438.52
+    },
+    "okki_new": {
+     "label": "OKKI新簽(家)",
+     "v": 3
+    },
+    "member_new": {
+     "label": "member新簽(家)",
+     "v": -1
+    }
+   }
+  }
+ ],
+ "secret_encrypted": {
+  "nonce": "4eHbeWuLlkIvyWj+",
+  "ct": "Q97cpMrTGQAtIMspTypd96w8z6IuXKAfcj39LHdh3F0h+6AoypmOTcFcFyonvJeeRrhzn4YyWVVMFP/Qd+c0xbLHiv9JRnFOB9ZszpG7HrJBa6KyAe92X6H6aUed9d3eTCMLrhD8hUCQ+0ovBDy+LcFK95ML6D69+6HOsU1xRjKh0wfDW/5gCm+NT9GMMr+d1/4ISiTqSEsN2dryQN0P/UG02YzQ3aKTG6G3lMvUxJr/YZQn4DDMzXN9+VZNN315Ig0bDTIfYlH7m4J1XpFEjK2y6Z98Mf2tiraOHxv+faLOXK/fzLAOL+FWzEW2QZ1WRvarCRKtDD0GIOs1qoamJvq+gR4N6DPnTIKppbOmXEKfFpBH05KUJong7SccM4z6gdGlbXB9q2UpUQtsrd+7r26m2L/R/EVudyS+h+hSWiExOB4b0KfWrc2JRiG8zT2CKQWVoFHciLAHhwE8LMrS8pjLdpz8soCLGd0ZXOSFTpe0BJzi9lRk0J0kGSVpjJjRBNN1e32Uv/k+WDDbzsVNiA/jioG6JYL5a4hIPRWX2iiaEwekArN6gb7PLLUHrN/sSeOzdr4ImnmYF8H7SbTEg8NQjfpvSaAoLmuC/AO3p6CmgVN01OK/vGKm1rfDt78r+urvLXMN7nV3032YozQzIRyxQhu3jqogf1fW9FCjjc8ON02keem0bFYUn/e76wfRv0//fjZrClR8bZWalslV7drzKpLocY0pp2QSSrtsAiOwh9z/et6i3rviuwY5PvmL495mSJMWP83ETO9b1Vgq6wv3En+GbQyeTaxQro3iYEr0vBYnu/MfzKCxQVaV3Tnq20Vhxg2cefY9s0c9zRkHQ0etU+y/ZYt2XfW2+TSsvS1Q8bA+BFdX2AH+nCxYZrSkdeR9jJRcvO164lIUEex5HOqLOBv7gKfTYiq1jX9UY2ylxH/tAg+uQLr7UqVhXJJVjbujDlNGPcDU26tiGJ4qs8cX65IJzoRFfj5V0ZCdCeifq4y9R9ciVVyhOTvgTfmZUkXuZ0K6fuAtNquKtc1MiPMvS2j6yGLQgYLDhm3iL5FnpF8m1hC9VvoHKLJVdqF1BG0a/BsPYWr+8jlD9EwW9Sd0dLZhBYBs7+X94Jr9yLvtqRepy/INpQwrZnV/3sydYNG05rARfoK9vSxNzChlSMfdlQmun6v2cFeudSaCyDROxlYJN+H03rvK/R1eDPAyic+zsnihPpp+pUFx0BWQKEF/alAParCPlLj2u/Fr3/9J0u4etqkscVGCfI74XrrzS2n2U+n/dnEQis5ZWBCGQ9o6QqwCTEsSPWHux3zUkakRNnY+9zx5Nmq74W2Ebhx7KSwog2QARGaqwmF7yAL7Y3gzlKb0tIdq3JQQydkWV/cYqflTcPCkjV+labhZL7+SUm0XDME84fKTbGsmxknVnDjvXq20MpPIY5AqnMJfrKbRtNXt+9i1qEZhVAwhsTy9Qn4g7r+Qwi/AObSpOLUkMxy+Tt7ncddzYTqUO9GvzgEL2hi+gE07Wi2eHt4DU1myrGIMV8uoSgpVk0fy/mWQfEqZyJUhDoO78/U5GYU1Tqwr3nO74r0uZWeuap/F"
+ }
+}
