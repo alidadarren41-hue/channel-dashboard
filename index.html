@@ -79,6 +79,7 @@ footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-si
     <h1>渠道戰情室 <span style="color:var(--gold);font-size:13px;font-weight:600">Channel War Room</span></h1>
     <div class="m"><span class="dot"></span>最新快照 <b id="snapDate">載入中</b> · 期別 <b>FY27Q3</b> · 資料源 <b>釘釘盤點表（每週二 22:00 自動更新）</b></div>
   </div>
+  <div class="m" id="viewState">view: <b id="vState">main</b></div>
   <div class="m">累積 <b id="snapCount">-</b> 期快照</div>
 </header>
 
@@ -93,7 +94,7 @@ footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-si
 <!-- S0 KPI -->
 <section id="s0" class="on">
   <div class="grid g4" id="kpiGrid"></div>
-  <div class="alert" id="alertBox"></div>
+  <div class="alert" id="churn-warning" style="scroll-margin-top:70px"></div>
 </section>
 
 <!-- S1 趨勢 -->
@@ -277,12 +278,23 @@ function renderSecret(n){
 
 // nav
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+  show(b.dataset.s);
+  history.replaceState(null,'','#'+b.dataset.s);
+}));
+function show(id){
   document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
   document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on');
-  document.getElementById(b.dataset.s).classList.add('on');
+  document.querySelector('nav button[data-s="'+id+'"]')?.classList.add('on');
+  document.getElementById(id)?.classList.add('on');
+  const vs=document.getElementById('vState');
+  if(vs)vs.textContent=location.search?location.search.slice(1).split('&')[0]:'#'+id;
   window.scrollTo({top:0});
-}));
+}
+// hash 路由（像 tw-data-portal：#churn-warning 直達分頁）
+if(location.hash){
+  const id=location.hash.slice(1);
+  if(document.getElementById(id))show(id);
+}
 
 (async function(){await init();renderPlain();})();
 function renderPlain(){
